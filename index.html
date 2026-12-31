@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Sample Invitation | Miles &amp; Scarlett | Wedding Invitation</title>
+  <meta name="description" content="Miles and Scarlett’s wedding invitation in the Royal Maroon royal design.">
+  <meta name="theme-color" content="#3A0011">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Miles &amp; Scarlett | Wedding Invitation">
+  <meta property="og:description" content="Join us for Miles and Scarlett’s wedding on Saturday, October 9, 2027">
+  <meta property="og:image" content="assets/intro-envelope-cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Subtle fixed paper grain texture -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Ambient floating particles (rose petals & gold shimmer) -->
+  <canvas id="bgParticles" class="bg-particles" aria-hidden="true"></canvas>
+
+  <!-- Celebratory Confetti Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+
+  <!-- ============================================================
+       INTRO SCREEN (ENVELOPE OVERLAY)
+       ============================================================ -->
+  <div id="introOverlay" class="intro-overlay" role="button" tabindex="0" aria-label="Tap to open">
+    <div class="intro-stage">
+      <img id="introCover" class="intro-media intro-cover" src="./assets/intro-envelope-cover.webp" alt="Invitation cover">
+      <video id="introVideo" class="intro-media intro-video" src="./assets/intro-envelope-open.mp4" playsinline webkit-playsinline x5-playsinline muted preload="auto"></video>
+      <div class="intro-hint" id="introHint">Tap to open</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <div id="mainContent">
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-watermark" aria-hidden="true"></div>
+      <p class="save-the-date reveal">Wedding day</p>
+      <div class="envelope-wrap reveal" id="envelopeWrap">
+        <img class="floral flower-hero" src="./assets/flower.webp" alt="" aria-hidden="true">
+        <div class="envelope-stage">
+          <img class="env-bg" src="./assets/envelope-bg.webp" alt="Envelope background">
+          <div class="polaroid" id="polaroid" title="Tap to flip the photo and read the note">
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <img src="./assets/photo-2.webp" alt="Miles & Scarlett">
+              </div>
+              <div class="polaroid-back">
+                <div class="polaroid-back-content">
+                  <span class="polaroid-heart">♡</span>
+                  <p class="polaroid-quote">«Together we begin a new chapter. Sharing it with you makes our joy complete»</p>
+                  <div class="polaroid-sign">Miles &amp; Scarlett</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img class="env-cover" src="./assets/envelope-cover.webp" alt="Envelope pocket">
+        </div>
+      </div>
+      <div class="couple-names reveal">
+        <span id="heroGroom" class="gold-shimmer-text">Miles</span>
+        <img class="rings-hero" src="./assets/rings.png" alt="Wedding bands" aria-hidden="true">
+        <span id="heroBride" class="gold-shimmer-text">Scarlett</span>
+      </div>
+    </section>
+
+    <!-- 2. WEDDING INFO CARD -->
+    <section class="container">
+
+      <div class="royal-arch-card reveal" id="weddingInfoCard">
+        <br/>
+        <!-- <h2 class="section-title on-dark">Wedding Invitation</h2> -->
+
+        <div class="parents-row text-reveal">
+          <div class="parents-col">
+            <div class="parents-label">Groom’s family</div>
+            <div class="parents-name" id="groomFather">James Walker</div>
+          </div>
+          <div class="parents-divider"></div>
+          <div class="parents-col">
+            <div class="parents-label">Bride’s family</div>
+            <div class="parents-name" id="brideFather">William Reed</div>
+          </div>
+        </div>
+
+        <p class="invite-text text-reveal" id="inviteParagraph"></p>
+
+        <div class="couple-card-row text-reveal">
+          <div class="couple-col">
+            <div class="couple-role" id="cardGroomRole">Groom</div>
+            <div class="couple-name-lg" id="cardGroom">Miles</div>
+          </div>
+          <div class="couple-mid-ring">
+            <img class="rings-card" src="./assets/rings.png" alt="💍" aria-hidden="true">
+          </div>
+          <div class="couple-col">
+            <div class="couple-role" id="cardBrideRole">Bride</div>
+            <div class="couple-name-lg" id="cardBride">Scarlett</div>
+          </div>
+        </div>
+
+        <div class="hairline text-reveal"></div>
+        <div class="event-label text-reveal">God willing, our wedding will be held on</div>
+
+        <div class="day-time-row text-reveal">
+          <span>Saturday</span>
+          <span>6:00 PM</span>
+        </div>
+        <div class="date-row text-reveal">
+          <div class="my-stack">
+            <span>October</span>
+            <span>2027</span>
+          </div>
+          <div class="date-divider"></div>
+          <div class="day-num">9</div>
+        </div>
+        <div class="venue-pill text-reveal" id="cardVenueText">at the Chicago Cultural Center</div>
+      </div>
+    </section>
+
+    <!-- 3. SAVE THE DATE -->
+    <section class="container save-date-section">
+      <h2 class="section-title text-reveal">Save the date</h2>
+      <p class="section-sub text-reveal">Saturday, October 9</p>
+
+      <div class="save-date-wrap reveal">
+        <div class="save-date-card">
+          <img class="save-date-img" src="./assets/save-the-date.webp" alt="Save the date - 31 October">
+        </div>
+      </div>
+
+      <div class="save-date-actions text-reveal">
+        <a href="#" class="add-cal-btn" id="addToCalendar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Add to calendar</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. LIVE WEDDING COUNTDOWN -->
+    <section class="container countdown-section">
+      <div class="countdown-card reveal" id="countdownCard">
+        <h2 class="countdown-title text-reveal">Wedding countdown</h2>
+        <p class="countdown-sub text-reveal">Until our wedding day</p>
+        
+        <div class="countdown" id="countdown">
+          <div class="cd-unit text-reveal">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="cd-unit text-reveal">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="cd-unit text-reveal">
+            <span class="cd-num" id="cdMins">00</span>
+            <span class="cd-label">Minutes</span>
+          </div>
+          <div class="cd-unit text-reveal">
+            <span class="cd-num" id="cdSecs">00</span>
+            <span class="cd-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. RSVP (RSVP) -->
+    <section class="container rsvp-section">
+      <div class="rsvp-card reveal" id="rsvpCard">
+        <div class="rsvp-header">
+          <div class="rsvp-icon-ring" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <polyline points="16 11 18 13 22 9"></polyline>
+            </svg>
+          </div>
+          <h2 class="section-title text-reveal">RSVP</h2>
+          <p class="section-sub text-reveal">We’d love to celebrate our wedding with you</p>
+        </div>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <div class="form-group">
+            <label for="rsvpName" class="form-label">Full name <span class="required">*</span></label>
+            <input type="text" id="rsvpName" class="rsvp-input" placeholder="Enter your name*" required autocomplete="name">
+          </div>
+
+          <div class="form-group">
+            <label for="rsvpMessage" class="form-label">Message for the couple</label>
+            <textarea id="rsvpMessage" class="rsvp-textarea" placeholder="Leave a note for the couple..." rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="rsvp-submit-btn" id="rsvpSubmitBtn">
+            <span>RSVP</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </form>
+
+        <div id="rsvpSuccessBox" class="rsvp-success-box" style="display: none;">
+          <div class="rsvp-success-icon" id="rsvpSuccessIcon">✓</div>
+          <h3 class="rsvp-success-title" id="rsvpSuccessTitle">Your RSVP is confirmed!</h3>
+          <p class="rsvp-success-msg" id="rsvpSuccessMsg">We can’t wait to celebrate with you ♡</p>
+          <div class="rsvp-success-details" id="rsvpSuccessDetails"></div>
+          <div>
+            <button type="button" class="rsvp-edit-btn" id="rsvpEditBtn">Edit reply</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. GIFT BOX -->
+    <section class="gift-section">
+      <div class="gift-watermark" aria-hidden="true"></div>
+      <div class="sparkle s1" aria-hidden="true">✦</div>
+      <div class="sparkle s2" aria-hidden="true">✦</div>
+      <div class="sparkle s3" aria-hidden="true">✧</div>
+      <h2 class="section-title reveal">Gift box</h2>
+      <div class="gift-box-wrap reveal">
+        <button class="gift-box-btn" id="giftBtn" aria-expanded="false" aria-label="Open gift box">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="var(--maroon)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="12" rx="1.5"></rect>
+            <path d="M3 12h18"></path>
+            <path d="M12 8v12"></path>
+            <path d="M12 8c-1.8 0-3.6-1.6-3.6-3.4C8.4 3 9.6 2 11 2.4c1.2.3 1 2 1 2s-.2-1.7 1-2c1.4-.4 2.6.6 2.6 2.2C15.6 6.4 13.8 8 12 8z"></path>
+          </svg>
+        </button>
+        <p class="gift-tap-label" id="giftTapLabel">Tap to open</p>
+      </div>
+      <p class="gift-thanks reveal" id="giftThanks">Thank you for making our evening special.</p>
+      <div class="share-box reveal">
+        <a href="#" class="share-whatsapp-btn" id="shareWhatsappBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>Share via WhatsApp</span>
+        </a>
+      </div>
+      <div class="site-footer" id="siteFooter">Miles &amp; Scarlett · 2027 ♡</div>
+    </section>
+
+  </div>
+
+  <!-- Floating Auto-Scroll Button -->
+  <button id="autoScrollBtn" class="auto-scroll-btn" aria-label="Auto-scroll controls" title="Pause / Start auto-scroll">
+    <span class="auto-scroll-icon" id="autoScrollIcon" aria-hidden="true">
+      <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+      <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+        <polygon points="6 4 20 12 6 20 6 4"></polygon>
+      </svg>
+    </span>
+    <span class="auto-scroll-text" id="autoScrollText">Auto-scroll</span>
+  </button>
+
+  <!-- Toast Component -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main JavaScript -->
+  <script src="js/main.js"></script>
+  <footer class="made-by" aria-label="Credits">made by <span>glowy.invites</span></footer>
+</body>
+</html>
